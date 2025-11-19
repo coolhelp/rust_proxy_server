@@ -1,0 +1,68 @@
+[package]
+name = "riptide-proxy"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full", "rt-multi-thread", "macros", "net", "io-util", "time", "sync"] }
+tokio-util = { version = "0.7", features = ["codec", "io"] }
+
+# io_uring support (Linux only)
+tokio-uring = { version = "0.4", optional = true }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# HTTP parsing
+httparse = "1.8"
+http = "1.0"
+
+# Rate limiting
+governor = "0.6"
+nonzero_ext = "0.3"
+
+# Utilities
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+bytes = "1.5"
+base64 = "0.21"
+rand = "0.8"
+dashmap = "5.5"
+parking_lot = "0.12"
+
+# DNS
+trust-dns-resolver = "0.23"
+
+# Time
+chrono = "0.4"
+
+[dev-dependencies]
+criterion = "0.5"
+reqwest = { version = "0.11", features = ["socks"] }
+
+[features]
+default = []
+io_uring = ["tokio-uring"]
+
+[[bin]]
+name = "riptide"
+path = "src/main.rs"
+
+[[example]]
+name = "test_proxy"
+path = "examples/test_proxy.rs"
+
+[[example]]
+name = "load_test"
+path = "examples/load_test.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+

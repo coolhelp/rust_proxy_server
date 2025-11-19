@@ -1,0 +1,52 @@
+{
+  "server": {
+    "logging": "info",
+    "inflation": 0,
+    "sni-check": false,
+    "node-name": "test-node",
+    "update-interval": 30,
+    "source-ips": [],
+    "retries": {
+      "max-retries": 3,
+      "timeout": 5
+    }
+  },
+  "api": [
+    {
+      "name": "test",
+      "base-url": "http://127.0.0.1:8000/api",
+      "api-key": "test-key",
+      "default-package": "residential",
+      "legacy": false,
+      "ports": {
+        "userpass": "8080-8080",
+        "ipauth": "9999-9999"
+      }
+    }
+  ],
+  "subnets": [],
+  "ipv6": [],
+  "upstream": [
+    {
+      "name": "test-residential",
+      "ips": [
+        "http://127.0.0.1:10000"
+      ],
+      "user": "upstream_user",
+      "password": "upstream_pass",
+      "mapping": {
+        "country": "country",
+        "city": "city",
+        "state": "state",
+        "session": "session",
+        "time": "time"
+      },
+      "separator": "-",
+      "format-in": "username",
+      "weight": 100,
+      "package": "residential",
+      "allowed-countries": []
+    }
+  ]
+}
+
